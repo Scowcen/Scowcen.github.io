@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DTO22dD/6qzcTaIoTs+g74oOSaoBkxBsBIgFWFKMf+g='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Zurück zu Kassensturz</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2rem; color: #1d1b20; background: #fffbfe; }
+  a { display: inline-block; padding: .9rem 1.4rem; border-radius: 2rem; background: #6750a4; color: #fff; text-decoration: none; font-weight: 600; }
+  p { max-width: 32rem; line-height: 1.4; }
+</style>
+</head>
+<body>
+<h1>Anmeldung abgeschlossen</h1>
+<p>Kassensturz sollte sich jetzt öffnen. Falls nicht, tippe auf den Knopf.</p>
+<p><a id="open" href="kassensturz://bank-callback">Zurück zu Kassensturz</a></p>
+<p>Diese Seite speichert nichts, lädt keine fremden Inhalte und reicht nur den Freigabe-Code an die App weiter.</p>
+<script>
+(function () {
+  var allowed = ["code", "state", "error", "error_description"];
+  var input = new URLSearchParams(window.location.search);
+  var output = new URLSearchParams();
+  allowed.forEach(function (key) {
+    var value = input.get(key);
+    if (value !== null && value.length <= 2048) output.set(key, value);
+  });
+  var target = "kassensturz://bank-callback" + (output.toString() ? "?" + output.toString() : "");
+  history.replaceState(null, "", window.location.pathname);
+  var link = document.getElementById("open");
+  link.setAttribute("href", target);
+  window.location.replace(target);
+})();
+</script>
+</body>
+</html>
